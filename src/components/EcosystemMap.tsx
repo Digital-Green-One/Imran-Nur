@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ECOSYSTEM_NODES } from '../data/portfolioData';
 
 export function EcosystemMap() {
@@ -8,11 +8,11 @@ export function EcosystemMap() {
 
   const peripheralTop = ECOSYSTEM_NODES.filter((n) => ['cms', 'ai'].includes(n.id));
   const peripheralBottom = ECOSYSTEM_NODES.filter((n) =>
-    ['compliance', 'portal', 'partner', 'lms'].includes(n.id)
+    ['compliance', 'portal', 'partner', 'interview-prep'].includes(n.id)
   );
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-lg border border-line bg-surface p-6 sm:p-8">
+    <div className="flex h-full flex-col justify-between rounded-lg border border-line bg-surface p-6 sm:p-7">
       <div>
         <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
           <div>
@@ -26,7 +26,7 @@ export function EcosystemMap() {
           </span>
         </div>
 
-        <div className="mt-6 space-y-2.5">
+        <div className="mt-5 space-y-1.5">
           {/* Top Acquisition & AI Layer */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {peripheralTop.map((node) => {
@@ -37,15 +37,15 @@ export function EcosystemMap() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveId(node.id)}
-                  className={`flex min-h-[56px] flex-col items-start justify-center rounded-md border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`flex min-h-[60px] flex-col items-start justify-center rounded-md border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     selected
                       ? 'border-accent bg-accent-soft text-ink'
                       : 'border-line bg-canvas text-ink hover:border-line-strong hover:bg-surface-subtle'
                   }`}
                 >
                   <span className="text-sm font-semibold whitespace-nowrap">{node.shortLabel}</span>
-                  <span className="mt-0.5 font-mono text-[11px] text-ink-subtle">
-                    {node.id === 'cms' ? 'ahzassociates.com' : 'OCR & DB sync'}
+                  <span className="mt-0.5 font-mono text-[11px] text-ink-subtle whitespace-nowrap">
+                    {node.shortMeta}
                   </span>
                 </button>
               );
@@ -65,31 +65,40 @@ export function EcosystemMap() {
             type="button"
             aria-pressed={activeId === 'crm'}
             onClick={() => setActiveId('crm')}
-            className={`flex w-full flex-col items-start justify-between gap-2 rounded-md border px-5 py-4 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-row sm:items-center ${
+            className={`flex w-full flex-col items-start justify-between gap-3 rounded-md border px-5 py-4 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-row sm:items-center ${
               activeId === 'crm'
                 ? 'border-ink bg-ink text-white'
                 : 'border-line-strong bg-canvas text-ink hover:border-ink'
             }`}
           >
-            <div>
+            <div className="min-w-0">
               <p className="text-base font-semibold tracking-tight">
                 Multi-Tenant CRM &amp; Finance Core
               </p>
               <p
-                className={`mt-0.5 text-xs ${
+                className={`mt-1 text-xs leading-snug ${
                   activeId === 'crm' ? 'text-white/75' : 'text-ink-muted'
                 }`}
               >
-                Microservices · AWS EKS auto-scaling · Meta &amp; Google Ads · Report builder
+                AWS EKS (Helm) · 10M+ Elasticsearch · Meta &amp; Google Ads
               </p>
             </div>
-            <span
-              className={`font-mono text-xs tabular-nums whitespace-nowrap shrink-0 ${
-                activeId === 'crm' ? 'text-white/90' : 'text-ink-subtle'
-              }`}
-            >
-              1,000+ users
-            </span>
+            <div className="shrink-0 sm:text-right">
+              <p
+                className={`font-mono text-xs font-medium tabular-nums whitespace-nowrap ${
+                  activeId === 'crm' ? 'text-white' : 'text-ink'
+                }`}
+              >
+                1,000+ users
+              </p>
+              <p
+                className={`mt-0.5 font-mono text-[10px] whitespace-nowrap ${
+                  activeId === 'crm' ? 'text-white/60' : 'text-ink-subtle'
+                }`}
+              >
+                Millions of leads
+              </p>
+            </div>
           </button>
 
           {/* Subtle connector SVG */}
@@ -97,7 +106,11 @@ export function EcosystemMap() {
             <svg className="h-5 w-full max-w-[440px]" viewBox="0 0 440 20" fill="none">
               <path d="M220 0 V10" stroke="#C8CED8" strokeWidth="1" />
               <path d="M55 10 H385" stroke="#C8CED8" strokeWidth="1" />
-              <path d="M55 10 V20 M165 10 V20 M275 10 V20 M385 10 V20" stroke="#C8CED8" strokeWidth="1" />
+              <path
+                d="M55 10 V20 M165 10 V20 M275 10 V20 M385 10 V20"
+                stroke="#C8CED8"
+                strokeWidth="1"
+              />
             </svg>
           </div>
 
@@ -111,13 +124,13 @@ export function EcosystemMap() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveId(node.id)}
-                  className={`flex min-h-[48px] items-center justify-center rounded-md border px-2.5 py-2.5 text-center text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`flex min-h-[52px] items-center justify-center rounded-md border px-2.5 py-2.5 text-center text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     selected
                       ? 'border-accent bg-accent-soft font-semibold text-accent'
                       : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
                   }`}
                 >
-                  <span className="leading-tight">{node.shortLabel}</span>
+                  <span className="leading-snug">{node.shortLabel}</span>
                 </button>
               );
             })}
@@ -144,7 +157,22 @@ export function EcosystemMap() {
             </a>
           )}
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{activeNode.description}</p>
+
+        {/* Crisp Pipeline Flow Line */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-line bg-canvas px-3 py-2 font-mono text-[11px] text-ink-muted">
+          {activeNode.flow.map((step, index) => (
+            <Fragment key={step}>
+              <span className={index === activeNode.flow.length - 1 ? 'font-medium text-ink' : ''}>
+                {step}
+              </span>
+              {index < activeNode.flow.length - 1 && (
+                <ArrowRight className="h-3 w-3 shrink-0 text-ink-subtle" aria-hidden="true" />
+              )}
+            </Fragment>
+          ))}
+        </div>
+
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">{activeNode.description}</p>
         <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-ink-muted">
           {activeNode.highlights.map((item) => (
             <li key={item} className="flex items-start gap-2.5">

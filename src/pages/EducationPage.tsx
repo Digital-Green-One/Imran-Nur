@@ -47,14 +47,14 @@ export function EducationPage({ onNavigate }: EducationPageProps) {
               Curriculum Vitae (PDF)
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Download or open the full PDF version of Imran Nur Tanha&apos;s resume covering
-              experience, technical stack, and academic credentials.
+              Download or open the latest PDF version of Imran Nur&apos;s resume covering
+              4.5+ years of experience, technical stack, personal projects, and education.
             </p>
           </div>
           <div className="mt-8 flex flex-col gap-3">
             <a
               href={PROFILE.resumePdf}
-              download="Imran_Nur_Tanha_Resume.pdf"
+              download="Imran_Nur_Resume.pdf"
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Download className="h-4 w-4" aria-hidden="true" />

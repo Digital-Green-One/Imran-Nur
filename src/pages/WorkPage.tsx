@@ -40,9 +40,9 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
             Production platforms &amp; AI systems
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
-            From replacing HubSpot with a multi-tenant CRM, marketing automation hub, and
-            finance core to shipping dynamic lead-generation CMS architecture, document
-            extraction pipelines, and BNPL fintech backends.
+            Production platforms and personal AI systems—from a HubSpot-replacement
+            microservices CRM (3× throughput, 10M+ Elasticsearch) and AHZ Associates CMS to
+            a Bolt.new-style AI SaaS backend, BNPL fintech, and a LangGraph/MCP org platform.
           </p>
         </div>
 
@@ -174,9 +174,9 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
                 HubSpot Replacement &amp; Global Roles
               </p>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                Microservices CRM &amp; finance core on AWS EKS with auto-scaling and per-API
-                RBAC (Redis + RabbitMQ Pub/Sub)—serving Counselors, Directors, CREs, BDEs, and
-                students with custom reporting, Meta &amp; Google Ads, and FB lead form capture.
+                Microservices CRM &amp; finance core on AWS EKS (Helm &amp; auto-scaling) with
+                Elasticsearch (10M+ records), per-API RBAC (Redis + RabbitMQ Pub/Sub),
+                Metabase-style reporting, and Meta/Google Ads lead capture.
               </p>
             </div>
             <div>
@@ -190,11 +190,12 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
             </div>
             <div>
               <p className="text-sm font-semibold text-ink">
-                Compliance, Portals &amp; MIE English LMS
+                Compliance, Portals &amp; Interview Prep
               </p>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 Integrated Compliance Management App, Student Portal, Connected Partner
-                Management, and MIE English LMS—all developed in-house.
+                Management, and a CRM-connected student interview-preparation platform now
+                in development—all in-house.
               </p>
             </div>
           </div>

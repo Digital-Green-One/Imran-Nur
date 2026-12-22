@@ -19,24 +19,24 @@ const DIRECTORY_ITEMS: {
     index: '01',
     title: 'Case Studies',
     description:
-      'AHZ Associates dynamic CMS, HubSpot-replacement multi-tenant CRM & Meta/Google Ads hub, AI passport extraction, Blens.ai, and BNPL fintech.',
-    meta: '6 production systems',
+      'AHZ Associates CMS & admin panel, microservices CRM (3× throughput, 10M+ Elasticsearch), Bolt.new-style AI SaaS, and a LangGraph/MCP personal platform.',
+    meta: '7 production & AI systems',
   },
   {
     page: 'experience',
     index: '02',
     title: 'Experience',
     description:
-      'Backend and AI engineering leadership across MH Global Group, Techknowgram Ltd, and Excode spanning enterprise SaaS, ERP, and fintech.',
-    meta: '2022 – Present',
+      'Software, AI, and forward deployed engineering across MH Global Group, TechKnowGram Ltd, and ExCode spanning SaaS, AI, ERP, and fintech.',
+    meta: '4.5+ years · 2022 – Present',
   },
   {
     page: 'skills',
     index: '03',
     title: 'Skills & Stack',
     description:
-      'Core languages, distributed backend frameworks, databases, messaging queues, LLM/RAG pipelines, AWS infrastructure, and ad API integrations.',
-    meta: '9 engineering domains',
+      'Python, TypeScript, Golang, FastAPI, DRF, Node.js, Elasticsearch, Redis, RabbitMQ, multi-provider LLMs, LangGraph, MCP, AWS EKS/Helm, and Terraform.',
+    meta: '7 engineering domains',
   },
   {
     page: 'education',
@@ -59,7 +59,7 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
               <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-line bg-surface ring-1 ring-inset ring-black/[0.03] sm:h-[72px] sm:w-[72px]">
                 <img
                   src={PROFILE.portrait}
-                  alt="Portrait of Imran Nur Tanha"
+                  alt="Portrait of Imran Nur"
                   referrerPolicy="no-referrer"
                   className="h-full w-full origin-[50%_34%] scale-[1.4] object-cover object-[50%_20%]"
                 />
@@ -123,8 +123,8 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
           <div className="mt-10 border-t border-line pt-6">
             <p className="text-xs font-medium text-ink-subtle">Primary focus</p>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Python · FastAPI · Django REST · PostgreSQL · Redis ·
-              RabbitMQ · AWS · Kubernetes · RAG &amp; AI Agents
+              Python · TypeScript · Golang · FastAPI · Django REST · Elasticsearch ·
+              Redis · RabbitMQ · AWS EKS (Helm) · LangGraph &amp; MCP
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <a

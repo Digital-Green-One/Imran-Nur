@@ -43,7 +43,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           <div className="mb-6 w-36 overflow-hidden rounded-lg border border-line bg-surface ring-1 ring-inset ring-black/[0.03] sm:w-40">
             <img
               src={PROFILE.portrait}
-              alt="Imran Nur Tanha"
+              alt="Imran Nur"
               referrerPolicy="no-referrer"
               className="aspect-[4/5] w-full object-cover object-[50%_42%]"
             />

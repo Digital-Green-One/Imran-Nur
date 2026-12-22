@@ -18,8 +18,9 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
           Experience across enterprise SaaS, AI &amp; fintech
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-muted">
-          Over four years architecting and operating production backend systems, multi-tenant
-          CRMs, marketing ad integrations, ERP modules, and financial transaction workflows.
+          4.5+ years architecting and operating production backend systems, multi-tenant
+          CRMs, Elasticsearch search layers, AI app-builder backends, ERP modules, and
+          financial transaction workflows.
         </p>
       </div>
 
