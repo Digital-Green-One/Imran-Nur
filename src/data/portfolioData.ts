@@ -385,16 +385,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     categoryLabel: 'AI & Automation',
     featured: true,
     summary:
-      'Multi-tenant platform supporting 8 organization types (schools, hospitals, hotels, restaurants, and more) with isolated data, double-entry finance ledger, a human-in-the-loop LangGraph agent, hybrid RAG, and a read-only MCP server.',
+      'Multi-tenant platform for 3 main organization types (education, hospital, and hotel) with isolated data, double-entry finance ledger, a human-in-the-loop LangGraph agent, hybrid RAG, and a read-only MCP server.',
     challenge:
       'Building a single safe SaaS architecture that serves fundamentally different organization domains while letting AI agents act on live tenant data without hallucination or unauthorized mutations.',
     solution: [
-      'Built a multi-tenant platform for 8 organization types (schools, hospitals, hotels, restaurants, and more) with strict data isolation, role-based permissions, audit logs, and a double-entry finance ledger.',
+      'Built a multi-tenant platform for 3 main organization types (education, hospital, and hotel) with strict data isolation, role-based permissions, audit logs, and a double-entry finance ledger.',
       'Built a LangGraph AI agent (Claude, Gemini) featuring permission-based tool calling, mandatory human approval before changing data, and conversation memory persisted in PostgreSQL.',
       'Added agentic RAG with hybrid search (BM25 and embeddings), source-document answer checking, and a read-only MCP server protected by revocable keys.',
     ],
     outcomes: [
-      { metric: '8 Org Types', label: 'Isolated multi-tenant SaaS + ledger' },
+      { metric: '3 Org Types', label: 'Education, hospital & hotel SaaS + ledger' },
       { metric: 'LangGraph', label: 'Human-approved agent tool calling' },
       { metric: 'MCP + RAG', label: 'Hybrid BM25 search & revocable keys' },
     ],
