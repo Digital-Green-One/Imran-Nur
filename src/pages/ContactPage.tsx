@@ -56,8 +56,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             Let&apos;s talk about your next system
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
-            Open to senior backend, full-stack, AI, and forward deployed engineer roles,
-            architecture consulting, and enterprise CRM/CMS platform builds.
+            Have a backend, AI, or CRM project in mind? Send me a message.
           </p>
 
           <div className="mt-8 space-y-5 border-t border-line pt-6 text-sm">

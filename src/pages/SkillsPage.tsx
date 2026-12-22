@@ -27,7 +27,7 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-muted">
           Core languages, distributed systems tooling, database optimization, LLM workflows,
-          cloud infrastructure, and third-party marketing and payment APIs used in production.
+          cloud infrastructure, and third-party marketing and payment APIs used in production and personal projects.
         </p>
       </div>
 

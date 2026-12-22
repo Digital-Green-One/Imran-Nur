@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { CaseStudy, PROFILE } from './data/portfolioData';
+import { CASE_STUDIES, CaseStudy, PROFILE } from './data/portfolioData';
 import type { PageRoute } from './types/navigation';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { OverviewPage } from './pages/OverviewPage';
@@ -27,17 +27,35 @@ const VALID_ROUTES: PageRoute[] = [
   'contact',
 ];
 
-function getRouteFromHash(): PageRoute {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-  return VALID_ROUTES.includes(raw as PageRoute) ? (raw as PageRoute) : 'overview';
+function parseHashRoute(): { page: PageRoute; study: CaseStudy | null } {
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  const normalized = raw.toLowerCase();
+
+  const workStudyMatch = normalized.match(/^work\/([^/?#]+)$/);
+  if (workStudyMatch) {
+    const slug = workStudyMatch[1];
+    const matchedStudy =
+      CASE_STUDIES.find((item) => item.slug.toLowerCase() === slug) ?? null;
+    return { page: 'work', study: matchedStudy };
+  }
+
+  const page: PageRoute = VALID_ROUTES.includes(normalized as PageRoute)
+    ? (normalized as PageRoute)
+    : 'overview';
+  return { page, study: null };
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageRoute>(() => getRouteFromHash());
-  const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(null);
+  const initialRoute = parseHashRoute();
+  const [activePage, setActivePage] = useState<PageRoute>(initialRoute.page);
+  const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(initialRoute.study);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Track whether the modal was opened via an in-app navigation so closing it pops history cleanly.
+  const studyPushedHistoryRef = useRef(false);
+
   const navigate = useCallback((page: PageRoute) => {
+    studyPushedHistoryRef.current = false;
     setActivePage(page);
     setMobileMenuOpen(false);
     setActiveStudy(null);
@@ -48,16 +66,46 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openStudy = useCallback((study: CaseStudy) => {
+    studyPushedHistoryRef.current = true;
+    setActivePage('work');
+    setActiveStudy(study);
+    setMobileMenuOpen(false);
+    const targetHash = `#/work/${study.slug}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+  }, []);
+
+  const closeStudy = useCallback(() => {
+    if (studyPushedHistoryRef.current) {
+      studyPushedHistoryRef.current = false;
+      window.history.back();
+      return;
+    }
+    setActiveStudy(null);
+    if (window.location.hash !== '#/work') {
+      window.location.hash = '#/work';
+    }
+  }, []);
+
   useEffect(() => {
     const handleHashChange = () => {
-      setActivePage(getRouteFromHash());
+      const next = parseHashRoute();
+      const wasPageChange = next.page !== activePage;
+      setActivePage(next.page);
+      setActiveStudy(next.study);
       setMobileMenuOpen(false);
-      setActiveStudy(null);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!next.study) {
+        studyPushedHistoryRef.current = false;
+      }
+      if (wasPageChange) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [activePage]);
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
@@ -182,7 +230,7 @@ export default function App() {
         <div key={activePage} className="animate-page-enter">
           {activePage === 'overview' && <OverviewPage onNavigate={navigate} />}
           {activePage === 'work' && (
-            <WorkPage onSelectStudy={setActiveStudy} onNavigate={navigate} />
+            <WorkPage onSelectStudy={openStudy} onNavigate={navigate} />
           )}
           {activePage === 'experience' && <ExperiencePage onNavigate={navigate} />}
           {activePage === 'skills' && <SkillsPage onNavigate={navigate} />}
@@ -238,7 +286,7 @@ export default function App() {
         </div>
       </footer>
 
-      <CaseStudyModal study={activeStudy} onClose={() => setActiveStudy(null)} />
+      <CaseStudyModal study={activeStudy} onClose={closeStudy} />
     </div>
   );
 }

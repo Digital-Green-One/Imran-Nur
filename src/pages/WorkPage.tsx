@@ -129,14 +129,17 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
               <p className="min-w-0 flex-1 font-mono text-[11px] leading-relaxed text-ink-subtle">
                 {study.tech.slice(0, 5).join(' · ')}
               </p>
-              <button
-                type="button"
-                onClick={() => onSelectStudy(study)}
+              <a
+                href={`#/work/${study.slug}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onSelectStudy(study);
+                }}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors duration-150 hover:text-accent-hover whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 Read case study
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </article>
         ))}
@@ -194,8 +197,8 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 Integrated Compliance Management App, Student Portal, Connected Partner
-                Management, and a CRM-connected student interview-preparation platform now
-                in development—all in-house.
+                Management, and a CRM-connected student interview-preparation platform
+                (in development)—all in-house.
               </p>
             </div>
           </div>

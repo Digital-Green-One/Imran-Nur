@@ -2,6 +2,7 @@ export type CaseStudyCategory = 'all' | 'ahz-suite' | 'ai' | 'fintech-erp';
 
 export interface CaseStudy {
   id: string;
+  slug: string;
   index: string;
   title: string;
   organization: string;
@@ -75,9 +76,9 @@ export const PROFILE = {
 };
 
 export const PROOF_METRICS = [
-  { value: '3×', label: 'CRM API throughput gain (22 to 70 req/s in load tests)' },
-  { value: '10M+', label: 'Records indexed in Elasticsearch (68% faster search)' },
-  { value: '80%+', label: 'Faster reporting with Metabase-style analytics service' },
+  { value: '3×', label: 'CRM API throughput in load tests (22 to 70 req/s)' },
+  { value: '10M+', label: 'Records in a single Elasticsearch index' },
+  { value: '68% / 80%+', label: 'Faster search / faster reports in the same load tests' },
   { value: '4.5+ Years', label: 'Production backend, SaaS, fintech & AI engineering' },
 ];
 
@@ -105,10 +106,11 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     title: 'Multi-Tenant CRM & Finance Platform',
     layer: 'Core In-House System · HubSpot Replacement',
     description:
-      'Microservices-based HubSpot replacement running on AWS EKS (Helm & auto-scaling)—serving millions of leads and 1,000+ active users across counselors, directors, CREs, BDEs, and international students.',
+      'Microservices-based HubSpot replacement running on AWS EKS (Helm & auto-scaling)—serving millions of leads and 1,000+ active users across directors, sales and counseling teams, and international students.',
     flow: ['Request', 'Per-API RBAC', 'Microservice', 'EKS Auto-Scale'],
     highlights: [
-      '3× API throughput (22 → 70 req/s), 10M+ Elasticsearch records (68% faster search), 80%+ faster reports',
+      '3× API throughput in load tests (22 to 70 req/s), 68% faster search, 80%+ faster reports',
+      'Elasticsearch search layer with 10M+ records in a single index',
       'Per-API RBAC authorization with real-time permission sync via Redis & RabbitMQ Pub/Sub',
       'Metabase-style performance reporting and Marketing hub (Meta/Google Ads, lead forms, routing)',
     ],
@@ -173,8 +175,9 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
   {
     id: 'interview-prep',
     shortLabel: 'Interview Prep',
-    title: 'Student Interview-Prep Platform',
-    layer: 'In Progress · CRM-Connected',
+    shortMeta: 'In development',
+    title: 'Student Interview-Prep Platform (In development)',
+    layer: 'In development · CRM-Connected',
     description:
       'Currently building an in-house student interview-preparation platform connected directly to the CRM so counselors and students track readiness inside one unified workflow.',
     flow: ['CRM Profile', 'Mock Session', 'Feedback', 'Readiness Sync'],
@@ -189,6 +192,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'ahz-cms',
+    slug: 'ahz-cms',
     index: '01',
     title: 'AHZ Associates Dynamic CMS & Lead Engine',
     organization: 'MH Global Group · AHZ Associates',
@@ -223,6 +227,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'multi-tenant-crm',
+    slug: 'crm-platform',
     index: '02',
     title: 'Multi-Tenant CRM, Search & Finance Platform',
     organization: 'MH Global Group · AHZ Associates',
@@ -242,10 +247,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomes: [
       { metric: '3× (22→70)', label: 'Req/s API throughput in load tests' },
-      { metric: '10M+ / 68%', label: 'Indexed records & faster search' },
-      { metric: '80%+ Faster', label: 'Reports & 1,000+ active users' },
+      { metric: '10M+', label: 'Records in one Elasticsearch index' },
+      { metric: '68% / 80%+', label: 'Faster search / reports in load tests' },
     ],
-    roles: ['Counselor', 'Director', 'CRE', 'BDE', 'International Students', 'External Partners'],
+    roles: ['Counselor', 'Director', 'Sales teams', 'International Students', 'External Partners'],
     modules: [
       'Elasticsearch 10M+ Search Layer',
       'Per-API RBAC (Redis + RabbitMQ Pub/Sub)',
@@ -256,6 +261,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'ai-passport-intelligence',
+    slug: 'ai-document-extraction',
     index: '03',
     title: 'AI Document Extraction & RAG Knowledge Systems',
     organization: 'MH Global Group · AHZ Associates',
@@ -263,7 +269,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'ai',
     categoryLabel: 'AI & Automation',
     summary:
-      'Automated document extraction pipeline (passports and other files) directly into PostgreSQL paired with RAG-based internal knowledge systems eliminating manual data entry across global admissions teams.',
+      'Automated document extraction pipeline (passports and other files) directly into PostgreSQL paired with RAG-based internal knowledge systems reducing manual data entry across global admissions teams.',
     challenge:
       'Counselors and compliance officers spent significant time manually transcribing passport details and academic documents into the CRM, introducing delays and entry errors.',
     solution: [
@@ -286,6 +292,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'connected-inhouse-suite',
+    slug: 'in-house-suite',
     index: '04',
     title: 'Compliance App, Portals & Interview Prep',
     organization: 'MH Global Group · In-House Ecosystem',
@@ -293,16 +300,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'ahz-suite',
     categoryLabel: 'AHZ In-House Suite',
     summary:
-      'Interconnected suite of in-house web applications extending the CRM core across compliance verification, student self-service, partner collaboration, and a new CRM-connected student interview-preparation platform.',
+      'Interconnected suite of in-house web applications extending the CRM core across compliance verification, student self-service, partner collaboration, and a new CRM-connected student interview-preparation platform (in development).',
     challenge:
       'Student acquisition, compliance auditing, partner coordination, and interview preparation are tightly coupled operationally—requiring shared identity, consistent APIs, and single-source-of-truth records.',
     solution: [
       'Designed shared backend services and event-driven hooks connecting the Compliance Management App, Student Portal, and Connected Partner Portal directly to the CRM.',
-      'Currently building a CRM-connected student interview-preparation platform on shared RBAC, API contracts, and observability standards.',
+      'Currently building a CRM-connected student interview-preparation platform (in development) on shared RBAC, API contracts, and observability standards.',
       'Applied OpenTelemetry/SigNoz tracing, centralized structured logging, and Redis caching across services to improve reliability and incident response.',
     ],
     outcomes: [
-      { metric: '4 Apps', label: 'Compliance, Student, Partner & Prep' },
+      { metric: '3 Apps + 1 in development', label: 'Compliance, Student, Partner & Prep' },
       { metric: 'In-House', label: 'End-to-end owned architecture' },
       { metric: 'Traced', label: 'OpenTelemetry & SigNoz observability' },
     ],
@@ -310,12 +317,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Compliance Management App',
       'Student Self-Service Portal',
       'Connected Partner Management',
-      'Student Interview-Prep Platform',
+      'Student Interview-Prep Platform (In development)',
     ],
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'OpenTelemetry', 'SigNoz', 'React', 'Next.js'],
   },
   {
     id: 'techknowgram-ai-saas',
+    slug: 'ai-builder-crm-erp',
     index: '05',
     title: 'AI Assistant, Bolt.new-Style Builder & Custom CRM/ERP',
     organization: 'TechKnowGram Ltd',
@@ -347,6 +355,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'bnpl-fintech',
+    slug: 'bnpl-school-management',
     index: '06',
     title: 'BNPL Fintech & School Management System',
     organization: 'ExCode',
@@ -373,10 +382,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Partner Settlements & Audit Trails',
       'Payment & Notification Integrations',
     ],
-    tech: ['Python', 'Django REST', 'PostgreSQL', 'MySQL', 'Stripe', 'Docker', 'AWS'],
+    tech: ['Python', 'Django REST', 'PostgreSQL', 'MySQL', 'Docker', 'AWS'],
   },
   {
     id: 'multi-tenant-org-platform',
+    slug: 'multi-tenant-org-platform',
     index: '07',
     title: 'Multi-Tenant Organization Management Platform',
     organization: 'Personal Project',
@@ -387,7 +397,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       'Multi-tenant platform for 3 main organization types (education, hospital, and hotel) with isolated data, double-entry finance ledger, a human-in-the-loop LangGraph agent, hybrid RAG, and a read-only MCP server.',
     challenge:
-      'Building a single safe SaaS architecture that serves fundamentally different organization domains while letting AI agents act on live tenant data without hallucination or unauthorized mutations.',
+      'Building a single safe SaaS architecture that serves fundamentally different organization domains while letting AI agents act on live tenant data while checking answers against source documents and blocking unapproved changes.',
     solution: [
       'Built a multi-tenant platform for 3 main organization types (education, hospital, and hotel) with strict data isolation, role-based permissions, audit logs, and a double-entry finance ledger.',
       'Built a LangGraph AI agent (Claude, Gemini) featuring permission-based tool calling, mandatory human approval before changing data, and conversation memory persisted in PostgreSQL.',
@@ -425,7 +435,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       'Built an Elasticsearch search layer handling 10M+ records in a single index, and per-API RBAC with real-time permission sync using Redis and RabbitMQ Pub/Sub.',
       'Built a Metabase-style reporting service (including counselor and manager performance), configurable CRM and finance workflows, and a Marketing module (Meta/Google Ads, lead forms, routing).',
       'Built AI document extraction (passports and other files) and RAG-based internal knowledge systems.',
-      'Built the AHZ Associates CMS (ahzassociates.com) backend and frontend admin panel, Student Portal, Partner Management, and Compliance App; now building a CRM-connected student interview-preparation platform.',
+      'Built the AHZ Associates CMS (ahzassociates.com) backend and frontend admin panel, Student Portal, Partner Management, and Compliance App; now building a CRM-connected student interview-preparation platform (in development).',
     ],
     keySystems: [
       'Multi-Tenant CRM & Finance',
@@ -435,7 +445,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       'Meta & Google Ads Hub',
       'AHZ CMS & Admin Panel',
       'AI Document Extraction',
-      'Interview-Prep Platform',
+      'Interview-Prep Platform (In development)',
     ],
   },
   {

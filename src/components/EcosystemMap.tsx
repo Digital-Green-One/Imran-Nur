@@ -124,13 +124,18 @@ export function EcosystemMap() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveId(node.id)}
-                  className={`flex min-h-[52px] items-center justify-center rounded-md border px-2.5 py-2.5 text-center text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`flex min-h-[54px] flex-col items-center justify-center rounded-md border px-2.5 py-2 text-center text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     selected
                       ? 'border-accent bg-accent-soft font-semibold text-accent'
                       : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
                   }`}
                 >
                   <span className="leading-snug">{node.shortLabel}</span>
+                  {node.shortMeta && (
+                    <span className="mt-0.5 font-mono text-[9px] font-normal text-ink-subtle">
+                      {node.shortMeta}
+                    </span>
+                  )}
                 </button>
               );
             })}
