@@ -78,7 +78,7 @@ export const PROFILE = {
 
 export const PROOF_METRICS = [
   { value: '3×', label: 'CRM API throughput in load tests (22 to 70 req/s)' },
-  { value: '10M+', label: 'Records in a single Elasticsearch index' },
+  { value: '5M+', label: 'Records in a single Elasticsearch index' },
   { value: '68% / 80%+', label: 'Faster search / faster reports in the same load tests' },
   { value: '4.5+ Years', label: 'Production backend, SaaS, fintech & AI engineering' },
 ];
@@ -111,7 +111,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     flow: ['Request', 'Per-API RBAC', 'Microservice', 'EKS Auto-Scale'],
     highlights: [
       '3× API throughput in load tests (22 to 70 req/s), 68% faster search, 80%+ faster reports',
-      'Elasticsearch over PostgreSQL search (10M+ records in one index) + read/write DB replication',
+      'Elasticsearch over PostgreSQL search (5M+ records in one index) + read/write DB replication',
       'Per-API RBAC with real-time sync (RabbitMQ Pub/Sub) and scheduled reconciliation as backup',
       'Metabase-style performance reporting and Marketing hub (Meta/Google Ads, lead forms, routing)',
     ],
@@ -237,24 +237,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     categoryLabel: 'AHZ In-House Suite',
     featured: true,
     summary:
-      'Microservices-based in-house HubSpot replacement on AWS EKS (Helm & auto-scaling)—delivering 3× API throughput, 10M+ Elasticsearch indexing, per-API RBAC, Metabase-style reporting, and a Meta/Google Ads marketing hub for 1,000+ global users.',
+      'Microservices-based in-house HubSpot replacement on AWS EKS (Helm & auto-scaling)—delivering 3× API throughput, 5M+ Elasticsearch indexing, per-API RBAC, Metabase-style reporting, and a Meta/Google Ads marketing hub for 1,000+ global users.',
     challenge:
       'Off-the-shelf HubSpot CRM could not flexibly model multi-country education workflows, paid ad lead capture from Meta and Google, high-volume search and reporting speed, or elastic traffic scaling across peak global intake seasons.',
     solution: [
       'Architected a microservices-based multi-tenant CRM & Finance platform replacing HubSpot, deployed on AWS EKS with Helm charts and auto-scaling across core AWS services (EC2, ECS, EKS, S3, RDS, IAM, VPC, CloudWatch).',
       'Increased CRM API throughput 3× in load tests (22 to 70 req/s) with Redis caching, indexing, and non-blocking calls; made search 68% faster and reports over 80% faster; helped maintain uptime.',
-      'Chose Elasticsearch over PostgreSQL search for speed and to combine multiple tables in one NoSQL store (10M+ records in a single index); set up read/write database replication.',
+      'Chose Elasticsearch over PostgreSQL search for speed and to combine multiple tables in one NoSQL store (5M+ records in a single index); set up read/write database replication.',
       'Built per-API RBAC with real-time sync (RabbitMQ Pub/Sub) and scheduled reconciliation as backup.',
       'Delivered a Metabase-style reporting service (counselor and manager performance), configurable CRM/finance workflows, and a Marketing module integrating Meta & Google Ads, Facebook lead form creation, and automated routing.',
     ],
     outcomes: [
       { metric: '3× (22→70)', label: 'Req/s API throughput in load tests' },
-      { metric: '10M+', label: 'Records in one Elasticsearch index' },
+      { metric: '5M+', label: 'Records in one Elasticsearch index' },
       { metric: '68% / 80%+', label: 'Faster search / reports in load tests' },
     ],
     roles: ['Counselor', 'Director', 'Sales teams', 'International Students', 'External Partners'],
     modules: [
-      'Elasticsearch 10M+ Search Layer',
+      'Elasticsearch 5M+ Search Layer',
       'Per-API RBAC (RabbitMQ + Reconciliation)',
       'Metabase-Style Reporting Service',
       'Marketing Hub (Meta/Google Ads, Lead Forms)',
@@ -435,14 +435,14 @@ export const EXPERIENCE: ExperienceEntry[] = [
       'Work directly with directors, sales, and counseling teams across countries to turn business problems into production systems; lead system design, PR reviews, and mentoring.',
       'Architected a multi-tenant microservices CRM & Finance platform that replaced HubSpot, serving millions of leads and 1,000+ active users on AWS EKS with Helm and auto-scaling.',
       'Increased CRM API throughput 3× in load tests (22 to 70 requests/s) with Redis caching, indexing, and non-blocking calls; made search 68% faster and reports over 80% faster; helped maintain uptime.',
-      'Chose Elasticsearch over PostgreSQL search for speed and to combine multiple tables in one NoSQL store (10M+ records in a single index); set up read/write database replication.',
+      'Chose Elasticsearch over PostgreSQL search for speed and to combine multiple tables in one NoSQL store (5M+ records in a single index); set up read/write database replication.',
       'Built per-API RBAC with real-time sync (RabbitMQ Pub/Sub) and scheduled reconciliation as backup.',
       'Built a Metabase-style reporting service (including counselor and manager performance), configurable CRM and finance workflows, and a Marketing module (Meta/Google Ads, lead forms, routing).',
       'Built AI document extraction (passports, etc.), RAG systems, AHZ Associates CMS (ahzassociates.com) backend and frontend admin panel, Student Portal, Partner Management, and Compliance App; now building a CRM-linked student interview-preparation platform (in development).',
     ],
     keySystems: [
       'Multi-Tenant CRM & Finance',
-      'Elasticsearch 10M+ Layer',
+      'Elasticsearch 5M+ Layer',
       'Per-API RBAC (RabbitMQ + Backup Sync)',
       'Metabase-Style Reporting',
       'Meta & Google Ads Hub',

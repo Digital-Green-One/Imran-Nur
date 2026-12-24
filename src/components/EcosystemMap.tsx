@@ -80,7 +80,7 @@ export function EcosystemMap() {
                   activeId === 'crm' ? 'text-white/75' : 'text-ink-muted'
                 }`}
               >
-                AWS EKS (Helm) · 10M+ Elasticsearch · Meta &amp; Google Ads
+                AWS EKS (Helm) · 5M+ Elasticsearch · Meta &amp; Google Ads
               </p>
             </div>
             <div className="shrink-0 sm:text-right">

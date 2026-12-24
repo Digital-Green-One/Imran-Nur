@@ -19,7 +19,7 @@ const DIRECTORY_ITEMS: {
     index: '01',
     title: 'Case Studies',
     description:
-      'AHZ Associates CMS & admin panel, microservices CRM (3× throughput, 10M+ Elasticsearch), Bolt.new-style AI SaaS, and a LangGraph/MCP personal platform.',
+      'AHZ Associates CMS & admin panel, microservices CRM (3× throughput, 5M+ Elasticsearch), Bolt.new-style AI SaaS, and a LangGraph/MCP personal platform.',
     meta: '7 case studies',
   },
   {

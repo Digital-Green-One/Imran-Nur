@@ -41,7 +41,7 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
             Production platforms and personal AI systems—from a HubSpot-replacement
-            microservices CRM (3× throughput, 10M+ Elasticsearch) and AHZ Associates CMS to
+            microservices CRM (3× throughput, 5M+ Elasticsearch) and AHZ Associates CMS to
             a Bolt.new-style AI SaaS backend, BNPL fintech, and a LangGraph/MCP org platform.
           </p>
         </div>
@@ -178,7 +178,7 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 Microservices CRM &amp; finance core on AWS EKS (Helm &amp; auto-scaling) with
-                Elasticsearch (10M+ records), per-API RBAC (RabbitMQ Pub/Sub + scheduled reconciliation),
+                Elasticsearch (5M+ records), per-API RBAC (RabbitMQ Pub/Sub + scheduled reconciliation),
                 Metabase-style reporting, and Meta/Google Ads lead capture.
               </p>
             </div>
