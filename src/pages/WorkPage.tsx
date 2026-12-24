@@ -178,7 +178,7 @@ export function WorkPage({ onSelectStudy, onNavigate }: WorkPageProps) {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 Microservices CRM &amp; finance core on AWS EKS (Helm &amp; auto-scaling) with
-                Elasticsearch (10M+ records), per-API RBAC (Redis + RabbitMQ Pub/Sub),
+                Elasticsearch (10M+ records), per-API RBAC (RabbitMQ Pub/Sub + scheduled reconciliation),
                 Metabase-style reporting, and Meta/Google Ads lead capture.
               </p>
             </div>

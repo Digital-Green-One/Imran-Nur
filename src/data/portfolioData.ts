@@ -70,6 +70,7 @@ export const PROFILE = {
   github: 'https://github.com/imrannurint',
   resumePdf: '/storage/Imran_Nur_Resume.pdf',
   portrait: '/storage/imran-nur-portrait.png',
+  portfolioUrl: 'https://imranur.me',
   summary:
     'Software, AI & Forward Deployed Engineer with 4.5+ years of experience building production backend systems, multi-tenant CRMs, ERP modules, and financial workflows across enterprise SaaS, AI, and fintech. Works directly with stakeholders and leadership across countries to turn business problems into end-to-end production solutions.',
   ahzUrl: 'https://www.ahzassociates.com/',
@@ -110,8 +111,8 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     flow: ['Request', 'Per-API RBAC', 'Microservice', 'EKS Auto-Scale'],
     highlights: [
       '3× API throughput in load tests (22 to 70 req/s), 68% faster search, 80%+ faster reports',
-      'Elasticsearch search layer with 10M+ records in a single index',
-      'Per-API RBAC authorization with real-time permission sync via Redis & RabbitMQ Pub/Sub',
+      'Elasticsearch over PostgreSQL search (10M+ records in one index) + read/write DB replication',
+      'Per-API RBAC with real-time sync (RabbitMQ Pub/Sub) and scheduled reconciliation as backup',
       'Metabase-style performance reporting and Marketing hub (Meta/Google Ads, lead forms, routing)',
     ],
   },
@@ -241,8 +242,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Off-the-shelf HubSpot CRM could not flexibly model multi-country education workflows, paid ad lead capture from Meta and Google, high-volume search and reporting speed, or elastic traffic scaling across peak global intake seasons.',
     solution: [
       'Architected a microservices-based multi-tenant CRM & Finance platform replacing HubSpot, deployed on AWS EKS with Helm charts and auto-scaling across core AWS services (EC2, ECS, EKS, S3, RDS, IAM, VPC, CloudWatch).',
-      'Increased CRM API throughput 3× in load tests (22 to 70 req/s) through caching, database indexes, and non-blocking calls; made search 68% faster and reports over 80% faster.',
-      'Built an Elasticsearch search layer handling 10M+ records in a single index alongside per-API RBAC with real-time permission sync using Redis and RabbitMQ Pub/Sub.',
+      'Increased CRM API throughput 3× in load tests (22 to 70 req/s) with Redis caching, indexing, and non-blocking calls; made search 68% faster and reports over 80% faster; helped maintain uptime.',
+      'Chose Elasticsearch over PostgreSQL search for speed and to combine multiple tables in one NoSQL store (10M+ records in a single index); set up read/write database replication.',
+      'Built per-API RBAC with real-time sync (RabbitMQ Pub/Sub) and scheduled reconciliation as backup.',
       'Delivered a Metabase-style reporting service (counselor and manager performance), configurable CRM/finance workflows, and a Marketing module integrating Meta & Google Ads, Facebook lead form creation, and automated routing.',
     ],
     outcomes: [
@@ -253,7 +255,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     roles: ['Counselor', 'Director', 'Sales teams', 'International Students', 'External Partners'],
     modules: [
       'Elasticsearch 10M+ Search Layer',
-      'Per-API RBAC (Redis + RabbitMQ Pub/Sub)',
+      'Per-API RBAC (RabbitMQ + Reconciliation)',
       'Metabase-Style Reporting Service',
       'Marketing Hub (Meta/Google Ads, Lead Forms)',
     ],
@@ -331,27 +333,28 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'ai',
     categoryLabel: 'AI & Automation',
     summary:
-      'Enterprise AI assistant with RAG, backend for a Bolt.new-style AI app-builder SaaS with Stripe billing and WebContainer, plus custom CRM/ERP systems migrated from VPS to AWS ECS/EC2 via Terraform.',
+      'Enterprise AI assistant with RAG, Bolt.new-style AI app-builder SaaS backend on AWS ECS with Stripe billing and database partitioning, CRM/Fashion ERP/warehouse systems with resilient email indexing, Terraform/Ansible AWS setup (VPC, EKS, RDS, IAM), and Lambda/EventBridge/SES automation with disaster-recovery backups.',
     challenge:
-      'Teams needed natural-language access to company data, a multi-LLM SaaS backend supporting live browser builds and usage quotas, reliable Fashion ERP & WMS modules, and resilient cloud hosting beyond single-VPS setups.',
+      'Teams needed natural-language access to company data, a multi-LLM SaaS backend on AWS ECS with usage quotas and partitioned data, resilient email indexing under API limits, automated cloud infrastructure, and reliable disaster recovery.',
     solution: [
       'Built an enterprise AI assistant for natural-language access to company data with document analysis, semantic search, conversation memory, and RAG.',
-      'Engineered the backend for a Bolt.new-style AI app-builder SaaS using multiple LLMs, agents, and WebContainer, complete with Stripe billing, usage quotas, and secure webhooks.',
-      'Developed custom CRM and ERP systems including a Fashion ERP & Warehouse Management System, automating email, meetings, notifications, and reports asynchronously.',
-      'Migrated production services from a VPS to AWS ECS and EC2 using Terraform, improving performance through database optimization, caching, and indexing.',
+      'Built the backend for an AI app-builder SaaS (Bolt.new-style) on AWS ECS using multiple LLMs and agents; added Stripe billing, usage quotas, secure webhooks, and database partitioning.',
+      'Built CRM, Fashion ERP, and warehouse systems, and an email-indexing service that handles API limits with retries, duplicate checks, and failover; mentored 3 developers (2 frontend, 1 backend).',
+      'Automated VPS setup with Ansible and moved services to AWS EC2 and ECS with Terraform; configured VPC, EKS, RDS, and IAM; improved speed with database indexing and caching.',
+      'Automated server restarts and email alerts with AWS Lambda, EventBridge, and SES; set up automatic database backups to a company-owned server for disaster recovery.',
     ],
     outcomes: [
-      { metric: 'AI SaaS', label: 'Multi-LLM app builder + Stripe quotas' },
-      { metric: 'CRM + ERP', label: 'Custom business & Fashion WMS core' },
-      { metric: 'Terraform', label: 'VPS migrated to AWS ECS & EC2' },
+      { metric: 'AI SaaS', label: 'Multi-LLM on AWS ECS, Stripe & quotas' },
+      { metric: 'Ansible + TF', label: 'VPC, EKS, RDS, IAM & ECS/EC2 setup' },
+      { metric: 'Lambda + DR', label: 'Alerts, restarts & DB backup server' },
     ],
     modules: [
       'Enterprise AI Assistant & RAG',
-      'AI App-Builder SaaS Backend',
-      'Custom CRM & Fashion ERP/WMS',
-      'Stripe Billing, Quotas & Webhooks',
+      'AI App-Builder SaaS (AWS ECS)',
+      'CRM, Fashion ERP & Email Indexing',
+      'Lambda/EventBridge/SES & DR Backups',
     ],
-    tech: ['Python', 'OpenAI', 'Claude', 'LangChain', 'WebContainer', 'Stripe', 'Terraform', 'AWS ECS/EC2'],
+    tech: ['Python', 'Django', 'OpenAI', 'Claude', 'LangChain', 'Stripe', 'Ansible', 'Terraform', 'AWS ECS/EC2', 'Lambda', 'EventBridge', 'SES'],
   },
   {
     id: 'bnpl-fintech',
@@ -422,7 +425,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'mh-global',
     company: 'MH Global Group',
-    role: 'Software, AI & Forward Deployed Engineer',
+    role: 'Software, AI & Forward Deployed Engineer (Python, Django)',
     location: 'Dhaka, Bangladesh',
     period: '2026 – Present',
     context: 'In-house product suite including AHZ Associates',
@@ -431,16 +434,16 @@ export const EXPERIENCE: ExperienceEntry[] = [
     bullets: [
       'Work directly with directors, sales, and counseling teams across countries to turn business problems into production systems; lead system design, PR reviews, and mentoring.',
       'Architected a multi-tenant microservices CRM & Finance platform that replaced HubSpot, serving millions of leads and 1,000+ active users on AWS EKS with Helm and auto-scaling.',
-      'Increased CRM API throughput 3× in load tests (22 to 70 requests/s) with caching, database indexes, and non-blocking calls; made search 68% faster and reports over 80% faster.',
-      'Built an Elasticsearch search layer handling 10M+ records in a single index, and per-API RBAC with real-time permission sync using Redis and RabbitMQ Pub/Sub.',
+      'Increased CRM API throughput 3× in load tests (22 to 70 requests/s) with Redis caching, indexing, and non-blocking calls; made search 68% faster and reports over 80% faster; helped maintain uptime.',
+      'Chose Elasticsearch over PostgreSQL search for speed and to combine multiple tables in one NoSQL store (10M+ records in a single index); set up read/write database replication.',
+      'Built per-API RBAC with real-time sync (RabbitMQ Pub/Sub) and scheduled reconciliation as backup.',
       'Built a Metabase-style reporting service (including counselor and manager performance), configurable CRM and finance workflows, and a Marketing module (Meta/Google Ads, lead forms, routing).',
-      'Built AI document extraction (passports and other files) and RAG-based internal knowledge systems.',
-      'Built the AHZ Associates CMS (ahzassociates.com) backend and frontend admin panel, Student Portal, Partner Management, and Compliance App; now building a CRM-connected student interview-preparation platform (in development).',
+      'Built AI document extraction (passports, etc.), RAG systems, AHZ Associates CMS (ahzassociates.com) backend and frontend admin panel, Student Portal, Partner Management, and Compliance App; now building a CRM-linked student interview-preparation platform (in development).',
     ],
     keySystems: [
       'Multi-Tenant CRM & Finance',
       'Elasticsearch 10M+ Layer',
-      'Per-API RBAC (Redis + RabbitMQ)',
+      'Per-API RBAC (RabbitMQ + Backup Sync)',
       'Metabase-Style Reporting',
       'Meta & Google Ads Hub',
       'AHZ CMS & Admin Panel',
@@ -451,20 +454,22 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'techknowgram',
     company: 'TechKnowGram Ltd',
-    role: 'Software & AI Engineer',
+    role: 'Software & AI Engineer (Python, Django)',
     location: 'Dhaka, Bangladesh',
     period: '2024 – 2026',
     bullets: [
       'Built an enterprise AI assistant for natural-language access to company data, with document analysis, semantic search, conversation memory, and RAG.',
-      'Built the backend for an AI app-builder SaaS (Bolt.new-style) using multiple LLMs, agents, and WebContainer; added Stripe billing, usage quotas, and secure webhooks.',
-      'Developed custom CRM and ERP systems, including a Fashion ERP & Warehouse Management System; automated email, meetings, notifications, and reports with asynchronous processing.',
-      'Moved services from a VPS to AWS ECS and EC2 with Terraform; improved backend performance through database optimization, caching, and indexing.',
+      'Built the backend for an AI app-builder SaaS (Bolt.new-style) on AWS ECS using multiple LLMs and agents; added Stripe billing, usage quotas, secure webhooks, and database partitioning.',
+      'Built CRM, Fashion ERP, and warehouse systems, and an email-indexing service that handles API limits with retries, duplicate checks, and failover; mentored 3 developers (2 frontend, 1 backend).',
+      'Automated VPS setup with Ansible and moved services to AWS EC2 and ECS with Terraform; configured VPC, EKS, RDS, and IAM; improved speed with database indexing and caching.',
+      'Automated server restarts and email alerts with AWS Lambda, EventBridge, and SES; set up automatic database backups to a company-owned server for disaster recovery.',
     ],
     keySystems: [
       'Enterprise AI Assistant',
-      'AI App-Builder SaaS',
-      'Custom CRM & Fashion ERP',
-      'Terraform AWS Migration',
+      'AI App-Builder SaaS (AWS ECS)',
+      'CRM, Fashion ERP & Email Indexing',
+      'Ansible & Terraform AWS',
+      'DR Backups & AWS Lambda',
     ],
   },
   {
@@ -492,7 +497,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     domain: 'Architecture & Messaging',
-    items: ['Microservices', 'Event-Driven Architecture', 'Distributed Systems', 'System Design (HLD/LLD)', 'RabbitMQ', 'Kafka', 'Celery'],
+    items: ['Microservices', 'Event-Driven Architecture', 'Distributed Systems', 'System Design (HLD/LLD)', 'Database Replication & Partitioning', 'RabbitMQ', 'Kafka', 'Celery'],
   },
   {
     domain: 'Databases & Search',
@@ -504,7 +509,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     domain: 'Cloud & DevOps',
-    items: ['AWS (EC2, ECS, EKS, S3, RDS, IAM, VPC, CloudWatch)', 'Docker', 'Kubernetes', 'Helm', 'Terraform', 'Git', 'GitHub Actions (CI/CD)', 'NGINX', 'Linux', 'OpenTelemetry', 'SigNoz'],
+    items: ['AWS (EC2, ECS, EKS, Lambda, S3, RDS, IAM, VPC, EventBridge, SES, CloudWatch)', 'Docker', 'Kubernetes', 'Helm', 'Terraform', 'Ansible', 'Git', 'GitHub Actions (CI/CD)', 'NGINX', 'Linux', 'OpenTelemetry', 'SigNoz'],
   },
   {
     domain: 'Frontend & Integrations',
